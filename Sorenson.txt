@@ -1,0 +1,156 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
+ */
+package thotasorensonproject1;
+
+/**
+ *
+ * @author S575042
+ */
+public class ThotaSorensonProject1 {
+    
+   //Part 1 assighning suit to correct card index numbers
+   public static String[] newDeck() {
+       
+        String[] deck = new String[52];
+        
+        for (int i = 0; i < 10; i++) {
+            deck[i] = "Clubs";
+        }
+        
+        for (int i = 40; i < 43; i++) {
+            deck[i] = "Clubs";
+        }
+        
+        for (int i = 10; i < 20; i++) {
+            deck[i] = "Diamonds";
+        }
+        
+        for (int i = 43; i < 46; i++) {
+            deck[i] = "Diamonds";
+        }
+        
+        for (int i = 20; i < 30; i++) {
+            deck[i] = "Hearts";
+        }
+        
+        for (int i = 46; i < 49; i++) {
+            deck[i] = "Hearts";
+        }
+        
+        for (int i = 30; i < 40; i++) {
+            deck[i] = "Spades";
+        }
+        
+        for (int i = 49; i < 52; i++) {
+            deck[i] = "Spades";
+        }
+        
+        return deck;
+    }
+   
+    // Part 2 assighning card number values to the correct index
+    public static String draw(String[] deck, int index) {
+        String card = null;
+        if (index % 10 == 0 && index <= 30) {
+            card = "A of " + deck[index];
+        } 
+        
+        else if (index == 40 || index == 43 || index == 46 || index == 49) {
+            card = "J of " + deck[index];
+        } 
+        
+        else if (index == 41 || index == 44 || index == 47 || index == 50) {
+            card = "Q of " + deck[index];
+        } 
+        
+        else if (index == 42 || index == 45 || index == 48 || index == 51) {
+            card = "K of " + deck[index];
+        } 
+        
+        else {
+            int num = (index % 10) + 1;
+            card = num + " of " + deck[index];
+        }
+        
+        deck[index] = "used";
+        return card;
+    }
+    
+    // Part 3 creating a method to print a specific card based off the index
+    public static void printCard(String[] deck, int index) {
+        System.out.println(draw(deck, index));
+    }
+
+    // Part 4 creating a method to print the order of the deck
+    public static void printDeck(String[] deck) {
+        for (int i = 0; i < deck.length; i++) {
+            printCard(deck, i);
+        }
+        
+    }
+    
+    // Part 5 dealing out random cards and making sure there not already in use
+    public static int deal(String[] deck){
+        int index;
+        
+        do{
+            index = (int)(Math.random() *52);
+        }
+        while(deck[index].equals("used"));
+        return index;
+    }
+    
+    // Part 6 creating a main method to use the static methods listed above
+    public static void main(String[] args){
+        
+        //Original
+        System.out.println("Original order of deck:");
+        String[] deck = newDeck();
+        printDeck(deck);
+        
+        // Shuffle 1
+        System.out.println("\nShuffle 1:");
+        deck = newDeck();
+        
+        for(int i = 0; i < 52; i++){
+            int index = deal(deck);
+            printCard(deck, index);
+        }
+        
+        // shuffle 2
+        System.out.println("\nShuffle 2:");
+        deck = newDeck();
+        
+        for(int i = 0; i < 52; i++){
+            int index = deal(deck);
+            printCard(deck, index);
+        }
+        
+        // Dealing the five hands
+        System.out.println("\nFive Hands:");
+        deck = newDeck();
+        
+        for(int hand = 1; hand <= 5; hand++){
+            System.out.print("Hand " + hand + ": ");
+            
+            for(int i = 0; i < 5; i++){
+                int index = deal(deck);
+                String card = draw(deck, index);
+                
+                if(i < 4){
+                    System.out.print(card + ", ");
+                }
+                
+                else{
+                    System.out.print(card);
+                }
+                
+            }
+            
+            System.out.println();
+            
+        }
+    }
+}
